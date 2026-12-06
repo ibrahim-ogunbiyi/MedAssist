@@ -1,0 +1,17 @@
+services:
+  blue:
+    image: medassist:blue
+    pull_policy: never
+    restart: unless-stopped
+  green:
+    image: medassist:green
+    pull_policy: never
+    restart: unless-stopped
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/route:/etc/nginx/route:ro
+    restart: unless-stopped
